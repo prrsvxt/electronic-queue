@@ -1,0 +1,17 @@
+name: coursework-electronic-queue
+services:
+  queue:
+    build: .
+    ports:
+      - "127.0.0.1:8086:8086"
+    environment:
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?Create .env with OPERATOR_PASSWORD}
+    volumes:
+      - queue-data:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  queue-data:
